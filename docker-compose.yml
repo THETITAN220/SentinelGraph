@@ -1,0 +1,16 @@
+services:
+  neo4j:
+    image: neo4j:26.10.2
+    container_name: sentinelgraph-neo4j
+    ports:
+      - "7474:7474" # Neo4j Browser UI
+      - "7687:7687" # Bolt protocol for SpringBoot
+    environment:
+      - NEO4J_AUTH=neo4j/sentinelpass
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+volumes:
+  neo4j_data:
+  neo4j_logs:
