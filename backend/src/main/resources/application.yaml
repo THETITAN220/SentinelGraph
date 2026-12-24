@@ -6,3 +6,16 @@ spring:
     authentication:
       username: neo4j
       password: sentinelpass
+  datasource:
+    url: jdbc:postgresql://localhost:5433/sentinelgraph
+    username: sentinelgraph
+    password: sentinelgraph
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+

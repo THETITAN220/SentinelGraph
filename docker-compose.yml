@@ -11,6 +11,18 @@ services:
     volumes:
       - neo4j_data:/data
       - neo4j_logs:/logs
+  postgres:
+    image: postgres:16-alpine
+    container_name: sentinelgraph-postgres
+    environment:
+      POSTGRES_DB: sentinelgraph
+      POSTGRES_USER: sentinelgraph
+      POSTGRES_PASSWORD: sentinelgraph
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 volumes:
   neo4j_data:
   neo4j_logs:
+  postgres_data:
