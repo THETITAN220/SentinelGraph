@@ -1,3 +1,13 @@
+sentinelgraph:
+  outbox:
+    poll-delay-ms: 2000
+  kafka:
+    topics:
+      transactions-created: transactions.created
+      transactions-retry: transactions.retry
+      transactions-dlt: transactions.dlt
+      fraud-alerts: fraud.alerts
+
 spring:
   application:
     name: sentinelgraph
@@ -18,4 +28,17 @@ spring:
     properties:
       hibernate:
         format_sql: true
-
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+    consumer:
+      group-id: sentinelgraph-graph-processor
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: manual_immediate
